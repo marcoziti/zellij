@@ -50,6 +50,26 @@ You can see a list of all commands (with supported arguments) with `cargo xtask
 
 To run `test`, you will need the package `pkg-config` and a version of `openssl`.
 
+### Developing with Nix
+
+On Linux and macOS, with [Nix](https://nixos.org/download/) installed and
+`nix-command` and `flakes` enabled, enter the development environment from the
+repository root:
+
+```sh
+nix develop
+cargo xtask build
+cargo xtask test
+```
+
+The shell provides the Rust toolchain and targets from `rust-toolchain.toml`,
+including `wasm32-wasip1` for plugins, plus rustfmt, clippy, Rust sources for
+editors, `protoc`, and native build dependencies. No separate rustup installation
+is needed for native development. You can also run a single command with
+`nix develop --command cargo xtask build` and format the flake with `nix fmt`.
+Docker/Podman and cross-compilation tooling for end-to-end tests are not included;
+see the prerequisites below.
+
 ### The cargo target directory
 
 Debug builds embed the plugins from `<repository>/target/wasm32-wasip1/debug`, which is
